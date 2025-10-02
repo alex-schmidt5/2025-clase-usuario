@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="estilos.css">
+    <title>Carga de Usuarios</title>
+</head>
+
+<body>
+<div class="container">
+    <form id="formulario">
+        <input id="nombre" placeholder="Nombre" required>
+        <input id="apellido" placeholder="Apellido" required>
+        <input id="telefono" placeholder="Teléfono" required>
+        <input id="email" type="email" placeholder="Email" required>
+        <label>
+            <input id="activo" type="checkbox"> Activo
+        </label>
+        <button type="submit">Guardar</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Teléfono</th>
+                <th>Email</th>
+                <th>Activo</th>
+            </tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+    </table>
+</div>
+
+    <script>
+        let usuarios = [];
+        let id = 1;
+        let formulario = document.getElementById("formulario");
+        let tabla = document.getElementById("tabla");
+
+        formulario.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let nombre = document.getElementById("nombre").value;
+            let apellido = document.getElementById("apellido").value;
+            let telefono = document.getElementById("telefono").value;
+            let email = document.getElementById("email").value;
+            let activo = document.getElementById("activo").checked; 
+
+            usuarios.push({ 
+                id: id, 
+                nombre: nombre, 
+                apellido: apellido, 
+                telefono: telefono, 
+                email: email, 
+                activo: activo 
+            });
+            id++;
+
+            mostrarTabla();
+            formulario.reset();
+        });
+
+        function mostrarTabla() {
+            tabla.innerHTML = "";
+            for (let u of usuarios) {
+                let fila = `<tr>
+                    <td>${u.id}</td>
+                    <td>${u.nombre}</td>
+                    <td>${u.apellido}</td>
+                    <td>${u.telefono}</td>
+                    <td>${u.email}</td>
+                    <td>${u.activo ? "si" : "no"}</td>
+                </tr>`;
+                tabla.innerHTML += fila;
+            }
+        }
+    </script>
+</body>
+
+</html>
